@@ -24,6 +24,37 @@ jobs:
       - name: Parse every module
         run: npx --yes esbuild@0.23.0 src/main.js --bundle --format=esm --platform=browser --outfile=/tmp/bundle.js
 
+  smoke:
+    name: Browser smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund --ignore-scripts
+
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-audit --no-fund --ignore-scripts playwright@1.47.2
+          npx playwright install --with-deps chromium
+
+      - name: Load the app in a real browser
+        run: node scripts/smoke.mjs
+
+      - name: Keep screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClothStudio-smoke-screenshots
+          path: smoke-*.png
+          if-no-files-found: ignore
+
   android:
     name: Android APK (debug)
     runs-on: ubuntu-latest
