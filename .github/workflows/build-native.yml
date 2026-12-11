@@ -88,3 +88,56 @@ jobs:
           name: ClothStudio-Windows-Portable
           path: dist-desktop/*.exe
           if-no-files-found: error
+
+  release:
+    name: Publish download links
+    needs: [android, windows]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Fetch APK
+        uses: actions/download-artifact@v4
+        with:
+          name: ClothStudio-Android-Debug-APK
+          path: release
+
+      - name: Fetch EXE
+        uses: actions/download-artifact@v4
+        with:
+          name: ClothStudio-Windows-Portable
+          path: release
+
+      - name: Name assets and pack the web version
+        run: |
+          cd release
+          mv app-debug.apk ClothStudio-Android-debug.apk
+          find . -name "*.exe" -exec mv {} ClothStudio-Windows-portable.exe \;
+          mkdir -p web
+          cp -r ../index.html ../styles.css ../icon.svg ../manifest.webmanifest ../sw.js ../src web/
+          cd web
+          zip -q -r ../ClothStudio-web.zip .
+          cd ..
+          rm -rf web
+          ls -la
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.0
+          name: ClothStudio 1.0.0
+          make_latest: true
+          overwrite_files: true
+          body: |
+            نسخهٔ وب، اندروید و ویندوز ClothStudio.
+
+            - ClothStudio-Android-debug.apk — نصب روی اندروید (دیباگ، بدون امضای انتشار؛ «نصب از منابع ناشناس» را فعال کنید)
+            - ClothStudio-Windows-portable.exe — بدون نصب روی ویندوز (بدون امضای دیجیتال؛ SmartScreen → More info → Run anyway)
+            - ClothStudio-web.zip — فایل‌های وب برای میزبانی روی هر سرور
+          files: |
+            release/ClothStudio-Android-debug.apk
+            release/ClothStudio-Windows-portable.exe
+            release/ClothStudio-web.zip
