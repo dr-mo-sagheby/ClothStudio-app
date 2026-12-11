@@ -1,5 +1,5 @@
-// کش‌کار برنامه برای اجرای آفلاین روی وب، اندروید (PWA) و ویندوز
-const CACHE = 'clothstudio-1.0.0';
+// کش آفلاین با راهبرد «اول شبکه، بعد کش» تا نسخه‌های تازه همیشه دیده شوند
+const CACHE = 'clothstudio-2';
 
 const ASSETS = [
   './',
@@ -27,35 +27,41 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE)
       .then((cache) => cache.addAll(ASSETS))
-      .then(() => self.skipWaiting())
-      .catch(() => self.skipWaiting()),
+      .catch(() => {})
+      .then(() => self.skipWaiting()),
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  const req = event.request;
-  if (req.method !== 'GET') return;
-  const url = new URL(req.url);
+  const request = event.request;
+  if (request.method !== 'GET') return;
+
+  let url;
+  try {
+    url = new URL(request.url);
+  } catch (err) {
+    return;
+  }
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then((hit) => {
-      if (hit) return hit;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then((cache) => cache.put(req, copy)).catch(() => {});
+    fetch(request)
+      .then((response) => {
+        if (response && response.status === 200 && response.type === 'basic') {
+          const copy = response.clone();
+          caches.open(CACHE).then((cache) => cache.put(request, copy)).catch(() => {});
         }
-        return res;
-      }).catch(() => caches.match('./index.html'));
-    }),
+        return response;
+      })
+      .catch(() => caches.match(request, { ignoreSearch: true })
+        .then((hit) => hit || caches.match('./index.html'))),
   );
 });

@@ -59,6 +59,56 @@
     </main>
   </div>
   <div id="toast" class="toast" hidden></div>
+
+  <div id="boot-error" class="boot-error" hidden>
+    <strong>برنامه بالا نیامد</strong>
+    <p>این پیام را برای بررسی بفرستید:</p>
+    <pre id="boot-error-detail"></pre>
+    <button type="button" id="boot-error-reload" class="btn">بارگذاری دوباره بدون کش</button>
+  </div>
+  <pre id="diag" class="diag" hidden></pre>
+
+  <script>
+    (function () {
+      var box = document.getElementById('boot-error');
+      var detail = document.getElementById('boot-error-detail');
+      function show(msg) {
+        if (!box || !detail) return;
+        box.hidden = false;
+        detail.textContent = String(msg || 'خطای نامشخص');
+      }
+      window.__bootError = show;
+      window.addEventListener('error', function (e) {
+        if (!e) return;
+        if (e.message) {
+          show(e.message + '   [' + (e.filename || '') + ':' + (e.lineno || 0) + ']');
+        } else if (e.target && e.target.src) {
+          show('بارگذاری نشد: ' + e.target.src);
+        }
+      }, true);
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e && e.reason;
+        show((r && (r.stack || r.message)) || String(r));
+      });
+      var reload = document.getElementById('boot-error-reload');
+      if (reload) {
+        reload.addEventListener('click', function () {
+          if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.getRegistrations().then(function (rs) {
+              rs.forEach(function (r) { r.unregister(); });
+            });
+          }
+          if (window.caches) {
+            caches.keys().then(function (keys) {
+              keys.forEach(function (k) { caches.delete(k); });
+            });
+          }
+          location.reload();
+        });
+      }
+    })();
+  </script>
+
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function () {
@@ -67,5 +117,37 @@
     }
   </script>
   <script type="module" src="src/main.js"></script>
+  <script type="module">
+    if (location.search.indexOf('diag') !== -1) {
+      const box = document.getElementById('diag');
+      box.hidden = false;
+      const files = [
+        './src/data/measurements.js',
+        './src/data/fabrics.js',
+        './src/data/library.js',
+        './src/engine/geometry.js',
+        './src/engine/pattern.js',
+        './src/engine/compat.js',
+        './src/engine/nesting.js',
+        './src/engine/sewing.js',
+        './src/engine/exporter.js',
+        './src/engine/view3d.js',
+        './src/assistant.js',
+        './src/store.js',
+        './src/ui/app.js',
+      ];
+      const lines = [];
+      for (const file of files) {
+        try {
+          await import(file);
+          lines.push('ok   ' + file);
+        } catch (err) {
+          lines.push('FAIL ' + file + ' :: ' + ((err && err.message) || err));
+        }
+      }
+      lines.push('--- ui mounted: ' + (window.__clothstudio ? 'yes' : 'no'));
+      box.textContent = lines.join('\n');
+    }
+  </script>
 </body>
 </html>

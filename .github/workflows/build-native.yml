@@ -9,6 +9,21 @@ permissions:
   contents: read
 
 jobs:
+  lint:
+    name: Syntax check (esbuild)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Parse every module
+        run: npx --yes esbuild@0.23.0 src/main.js --bundle --format=esm --platform=browser --outfile=/tmp/bundle.js
+
   android:
     name: Android APK (debug)
     runs-on: ubuntu-latest
