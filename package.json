@@ -1,0 +1,58 @@
+{
+  "name": "clothstudio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClothStudio — استودیو طراحی و الگوسازی لباس (وب، اندروید، ویندوز)",
+  "author": "ClothStudio",
+  "license": "UNLICENSED",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "electron .",
+    "copy:web": "node scripts/copy-web.mjs",
+    "android:add": "npm run copy:web && cap add android",
+    "android:sync": "npm run copy:web && cap sync android",
+    "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug --no-daemon",
+    "win:portable": "electron-builder --win portable --x64 --publish never",
+    "win:dir": "electron-builder --dir --publish never"
+  },
+  "dependencies": {
+    "@capacitor/android": "6.1.2",
+    "@capacitor/core": "6.1.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.1.2",
+    "electron": "31.3.1",
+    "electron-builder": "24.13.3"
+  },
+  "build": {
+    "appId": "app.clothstudio.desktop",
+    "productName": "ClothStudio",
+    "asar": true,
+    "files": [
+      "electron/**",
+      "index.html",
+      "styles.css",
+      "icon.svg",
+      "manifest.webmanifest",
+      "sw.js",
+      "src/**"
+    ],
+    "directories": {
+      "output": "dist-desktop"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "ClothStudio-${version}-portable.exe"
+    }
+  }
+}

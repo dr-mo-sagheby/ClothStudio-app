@@ -1,0 +1,77 @@
+// کتابخانه پارچه و متریال
+// drape: میزان ریزش (۰ = خشک و ایستا، ۱ = بسیار روان)
+// body: میزان ایستایی و حجم‌دهی
+// stretch: درصد کشسانی (0.05 = ۵٪)
+// grainDir: 'length' جهت تار در طول پارچه، 'width' در عرض
+
+export const FABRICS = [
+  { id: 'cotton-poplin', fa: 'پوپلین پنبه', en: 'Cotton poplin', weight: 110, width: 150,
+    fiber: 'پنبه', weave: 'تافته', drape: 0.35, body: 0.6, stretch: 0.02, grainDir: 'length',
+    color: '#e6ecf7', sheen: 0.1, uses: ['shirt', 'blouse', 'dress', 'skirt'], note: 'پیراهن و شومیز کلاسیک' },
+  { id: 'cotton-voile', fa: 'موسلین نازک', en: 'Cotton voile', weight: 70, width: 145,
+    fiber: 'پنبه', weave: 'تافته', drape: 0.7, body: 0.25, stretch: 0.01, grainDir: 'length',
+    color: '#f4f1ea', sheen: 0.05, uses: ['blouse', 'dress', 'skirt', 'lining'], note: 'لطیف و نیمه‌شفاف' },
+  { id: 'cotton-oxford', fa: 'آکسفورد', en: 'Oxford cotton', weight: 145, width: 150,
+    fiber: 'پنبه', weave: 'بافت ساده', drape: 0.25, body: 0.75, stretch: 0.02, grainDir: 'length',
+    color: '#dfe6f0', sheen: 0.08, uses: ['shirt', 'shorts', 'pants'], note: 'پیراهن و شلوارک' },
+  { id: 'cotton-twill', fa: 'توییل پنبه', en: 'Cotton twill', weight: 220, width: 150,
+    fiber: 'پنبه', weave: 'توییل', drape: 0.2, body: 0.85, stretch: 0.02, grainDir: 'length',
+    color: '#c8cfc2', sheen: 0.06, uses: ['pants', 'jacket', 'skirt'], note: 'شلوار و کت سبک' },
+  { id: 'cotton-denim', fa: 'جین', en: 'Denim', weight: 340, width: 150,
+    fiber: 'پنبه', weave: 'سرژه', drape: 0.15, body: 0.95, stretch: 0.03, grainDir: 'length',
+    color: '#3d5a80', sheen: 0.05, uses: ['pants', 'shorts', 'jacket', 'skirt'], note: 'شلوار جین و کت' },
+  { id: 'cotton-jersey', fa: 'ساده‌بافت کشی', en: 'Cotton jersey', weight: 180, width: 160,
+    fiber: 'پنبه', weave: 'کشی', drape: 0.6, body: 0.4, stretch: 0.4, grainDir: 'length',
+    color: '#e9d8d1', sheen: 0.04, uses: ['tshirt', 'dress', 'pants', 'hoodie'], note: 'تی‌شرت و لباس راحتی' },
+  { id: 'rib-knit', fa: 'کشباف ریب', en: 'Rib knit', weight: 240, width: 150,
+    fiber: 'پنبه/الاستان', weave: 'ریب', drape: 0.5, body: 0.45, stretch: 0.55, grainDir: 'width',
+    color: '#dcdcdc', sheen: 0.03, uses: ['cuff', 'waistband', 'hoodie'], note: 'سرآستین و کمر کشی' },
+  { id: 'wool-crepe', fa: 'کرپ پشمی', en: 'Wool crepe', weight: 210, width: 150,
+    fiber: 'پشم', weave: 'کرپ', drape: 0.45, body: 0.6, stretch: 0.05, grainDir: 'length',
+    color: '#4a4e69', sheen: 0.12, uses: ['dress', 'skirt', 'pants', 'jacket'], note: 'دامن و شلوار پشمی' },
+  { id: 'wool-suiting', fa: 'کت‌وبافت پشمی', en: 'Wool suiting', weight: 280, width: 150,
+    fiber: 'پشم', weave: 'توییل', drape: 0.25, body: 0.9, stretch: 0.06, grainDir: 'length',
+    color: '#5c677d', sheen: 0.14, uses: ['jacket', 'coat', 'pants', 'skirt'], note: 'کت و پالتو' },
+  { id: 'wool-flannel', fa: 'فلانل پشمی', en: 'Wool flannel', weight: 300, width: 150,
+    fiber: 'پشم', weave: 'برس‌زده', drape: 0.3, body: 0.95, stretch: 0.05, grainDir: 'length',
+    color: '#6b705c', sheen: 0.05, uses: ['coat', 'jacket', 'pants'], note: 'پالتو و کت گرم' },
+  { id: 'silk-charmeuse', fa: 'شارمز ابریشم', en: 'Silk charmeuse', weight: 90, width: 140,
+    fiber: 'ابریشم', weave: 'ساتن', drape: 0.9, body: 0.2, stretch: 0.03, grainDir: 'length',
+    color: '#f0d5d8', sheen: 0.7, uses: ['dress', 'gown', 'blouse', 'lining'], note: 'لباس شب و مجلسی' },
+  { id: 'silk-taffeta', fa: 'تافتا ابریشم', en: 'Silk taffeta', weight: 120, width: 140,
+    fiber: 'ابریشم', weave: 'تافته', drape: 0.3, body: 0.85, stretch: 0.02, grainDir: 'length',
+    color: '#d8c3e8', sheen: 0.6, uses: ['gown', 'dress', 'skirt'], note: 'حجم‌دهی و کلوش' },
+  { id: 'chiffon', fa: 'شیفون', en: 'Chiffon', weight: 45, width: 145,
+    fiber: 'پلی‌استر/ابریشم', weave: 'تافته', drape: 0.95, body: 0.08, stretch: 0.02, grainDir: 'length',
+    color: '#e8f1f2', sheen: 0.35, uses: ['dress', 'overlay', 'trim', 'gown'], note: 'لایه‌های تور و دراپه' },
+  { id: 'crepe-georgette', fa: 'کرپ ژورژت', en: 'Georgette', weight: 65, width: 145,
+    fiber: 'پلی‌استر', weave: 'کرپ', drape: 0.85, body: 0.2, stretch: 0.03, grainDir: 'length',
+    color: '#efe3f2', sheen: 0.25, uses: ['blouse', 'dress', 'skirt'], note: 'شومیز و لباس لطیف' },
+  { id: 'satin-poly', fa: 'ساتن', en: 'Poly satin', weight: 160, width: 150,
+    fiber: 'پلی‌استر', weave: 'ساتن', drape: 0.7, body: 0.5, stretch: 0.02, grainDir: 'length',
+    color: '#f7cdd3', sheen: 0.75, uses: ['dress', 'gown', 'skirt', 'lining'], note: 'مجلسی و آستر' },
+  { id: 'lace-net', fa: 'تور گیپور', en: 'Lace / guipure', weight: 130, width: 140,
+    fiber: 'پلی‌استر', weave: 'توری', drape: 0.5, body: 0.5, stretch: 0.1, grainDir: 'width',
+    color: '#7d5c8f', sheen: 0.2, uses: ['overlay', 'trim', 'dress'], note: 'تزئینات و آستین توری' },
+  { id: 'leather-soft', fa: 'چرم نرم', en: 'Soft leather', weight: 300, width: 130,
+    fiber: 'چرم', weave: 'چرم', drape: 0.2, body: 1, stretch: 0.05, grainDir: 'length',
+    color: '#8d6e5c', sheen: 0.3, uses: ['jacket', 'skirt', 'pants'], note: 'چرم و کت' },
+  { id: 'padded-quilt', fa: 'لایی متری', en: 'Padded/quilted', weight: 260, width: 150,
+    fiber: 'پلی‌استر', weave: 'لایی', drape: 0.15, body: 1, stretch: 0.02, grainDir: 'length',
+    color: '#d9d9d9', sheen: 0.05, uses: ['lining', 'liningSupport'], note: 'زیرسازی و حجم' },
+  { id: 'linen', fa: 'کتان', en: 'Linen', weight: 180, width: 150,
+    fiber: 'کتان', weave: 'تافته', drape: 0.55, body: 0.55, stretch: 0.02, grainDir: 'length',
+    color: '#ece4d4', sheen: 0.06, uses: ['shirt', 'dress', 'pants', 'skirt'], note: 'لباس تابستانی' },
+  { id: 'ponte-knit', fa: 'پونت کشباف', en: 'Ponte knit', weight: 300, width: 150,
+    fiber: 'ویسکوز/الاستان', weave: 'کشی', drape: 0.55, body: 0.5, stretch: 0.35, grainDir: 'length',
+    color: '#2f3e46', sheen: 0.08, uses: ['dress', 'pants', 'jacket'], note: 'لباس جذب با راحتی' },
+  { id: 'organza', fa: 'ارگانزا', en: 'Organza', weight: 55, width: 140,
+    fiber: 'پلی‌استر', weave: 'تافته', drape: 0.55, body: 0.75, stretch: 0.01, grainDir: 'length',
+    color: '#f2f7ff', sheen: 0.4, uses: ['overlay', 'trim', 'gown'], note: 'آستین پفی و لایه‌های حجم' },
+];
+
+export const FABRIC_MAP = Object.fromEntries(FABRICS.map((f) => [f.id, f]));
+
+export function fabricById(id) {
+  return FABRIC_MAP[id] || FABRICS[0];
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ClothStudio">
+  <rect width="512" height="512" rx="112" fill="#1d2b3a"/>
+  <g fill="none" stroke="#e8ecf3" stroke-width="7" stroke-linecap="round">
+    <path d="M256 92c-20 0-34 13-34 30s14 30 34 30 34-13 34-30-14-30-34-30z" fill="#e8ecf3" stroke="none"/>
+    <path d="M222 158 L168 196 L132 330 L176 330 L196 236 L196 250 L316 250 L316 236 L336 330 L380 330 L344 196 L290 158"/>
+    <path d="M196 250 L256 292 L316 250"/>
+    <path d="M222 250 L164 412 L244 412 L256 300 L268 412 L348 412 L290 250" stroke="#f0d5d8" stroke-width="9"/>
+  </g>
+  <g stroke="#e0b04a" stroke-width="6" fill="none" stroke-dasharray="16 12">
+    <path d="M196 262 L316 262"/>
+  </g>
+  <g stroke="#b23b3b" stroke-width="6" fill="none">
+    <path d="M256 300 L256 400"/>
+    <path d="M247 312 L256 300 L265 312"/>
+  </g>
+  <g fill="#8fb6c9">
+    <circle cx="168" cy="196" r="7"/>
+    <circle cx="344" cy="196" r="7"/>
+    <circle cx="196" cy="330" r="7"/>
+    <circle cx="316" cy="330" r="7"/>
+  </g>
+</svg>

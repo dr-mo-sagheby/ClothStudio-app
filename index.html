@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2b3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="ClothStudio">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>ClothStudio — استودیو طراحی و الگوسازی لباس</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="appbar">
+      <div class="brand">
+        <strong>ClothStudio</strong>
+        <span>استودیو طراحی و الگوسازی حرفه‌ای لباس</span>
+      </div>
+      <div class="appbar-actions">
+        <label class="size-pick">
+          <span>اندازه</span>
+          <select id="size-select" aria-label="سایز"></select>
+        </label>
+        <button id="undo" class="btn ghost" title="واگرد">واگرد</button>
+        <button id="redo" class="btn ghost" title="از نو">از نو</button>
+        <button id="reset" class="btn ghost" title="طرح جدید">طرح جدید</button>
+      </div>
+    </header>
+
+    <nav id="tabs" class="tabs" aria-label="بخش‌های برنامه"></nav>
+
+    <main id="main" class="workspace">
+      <section id="panel" class="panel" aria-live="polite"></section>
+
+      <section class="stage">
+        <div class="stage-toolbar">
+          <div id="status" class="status"></div>
+          <div class="stage-tools">
+            <button class="btn ghost" data-zoom="out" title="کوچک‌نمایی">کوچک</button>
+            <button class="btn ghost" data-zoom="in" title="بزرگ‌نمایی">بزرگ</button>
+            <label class="check"><input type="checkbox" id="toggle-sa" checked> جای دوخت</label>
+            <label class="check"><input type="checkbox" id="toggle-labels" checked> برچسب</label>
+          </div>
+        </div>
+        <div class="stage-body">
+          <div class="viewer">
+            <canvas id="view3d"></canvas>
+            <span class="viewer-hint">برای چرخش بکشید، با اسکرول بزرگ‌نمایی کنید</span>
+          </div>
+          <div id="preview2d" class="preview2d"></div>
+        </div>
+        <div id="checks" class="checks"></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" class="toast" hidden></div>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+      });
+    }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
