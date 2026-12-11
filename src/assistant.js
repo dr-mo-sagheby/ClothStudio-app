@@ -1,6 +1,6 @@
 // دستیار هوشمند طراحی: درخواست زبان طبیعی را به انتخاب جزء و پارامتر هندسی تبدیل می‌کند.
 // موتور پیش‌فرض محلی و بدون اینترنت است؛ می‌توان مدل آنلاین را با setProvider جایگزین کرد.
-import { LIBRARY, byCategory, itemById } from '../data/library.js';
+import { LIBRARY, byCategory, itemById } from './data/library.js';
 
 let provider = null;
 
